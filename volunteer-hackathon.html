@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackathon Organizer Support, ViMEET — Volunteering | Aryan Mane</title>
+    <meta name="description" content="Aryan Mane's experience supporting the coordination of 'Hack to Crack', a national-level hackathon with 1200+ attendees at ViMEET.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        *, *::before, *::after { box-sizing: border-box; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0b0f19; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+        .glass-card { background: rgba(30,41,59,.35); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,.06); }
+        .reveal { opacity: 0; transform: translateY(36px); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: .08s; }
+        .reveal-delay-2 { transition-delay: .16s; }
+        .reveal-delay-3 { transition-delay: .24s; }
+        .reveal-delay-4 { transition-delay: .32s; }
+        .orb { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; z-index: -1; }
+        .orb-1 { width:420px; height:420px; background:rgba(168,85,247,.18); top:-60px; right:-120px; animation: orbFloat1 18s ease-in-out infinite; }
+        .orb-2 { width:350px; height:350px; background:rgba(59,130,246,.15); bottom:-80px; left:-100px; animation: orbFloat2 22s ease-in-out infinite; }
+        @keyframes orbFloat1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-40px,50px)} }
+        @keyframes orbFloat2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(50px,-40px)} }
+        .section-divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(168,85,247,.3), rgba(59,130,246,.3), transparent); }
+        .info-card { transition: transform .35s cubic-bezier(.22,1,.36,1), border-color .35s ease, box-shadow .35s ease; }
+        .info-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px -8px rgba(168,85,247,.12); }
+        .hero-accent-line { width: 60px; height: 4px; border-radius: 99px; background: linear-gradient(90deg, #a855f7, #6366f1, #3b82f6); }
+        .stat-number { background: linear-gradient(135deg, #c084fc, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    </style>
+</head>
+<body class="bg-[#0b0f19] text-slate-200 antialiased overflow-x-hidden">
+
+    <!-- ═══════════ HEADER ═══════════ -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-[#0b0f19]/70 backdrop-blur-xl border-b border-slate-800/50 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="index.html" class="text-xl font-bold tracking-tight text-white flex items-center gap-1.5 group">
+                <span class="bg-gradient-to-r from-blue-400 to-indigo-400 text-transparent bg-clip-text group-hover:from-blue-300 group-hover:to-indigo-300 transition-all">Aryan</span>Mane<span class="text-blue-500">.</span>
+            </a>
+            <a href="index.html#experience" class="text-sm font-medium text-slate-400 hover:text-white transition-colors flex items-center gap-1.5">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Portfolio
+            </a>
+        </div>
+    </header>
+
+    <!-- ═══════════ HERO ═══════════ -->
+    <section class="relative pt-28 pb-16 md:pt-36 md:pb-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+
+        <div class="reveal">
+            <a href="index.html#experience" class="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-purple-400 transition-colors mb-8 group">
+                <i data-lucide="chevron-left" class="w-4 h-4 group-hover:-translate-x-0.5 transition-transform"></i>
+                All Volunteering
+            </a>
+        </div>
+
+        <div class="reveal reveal-delay-1 flex flex-wrap items-center gap-3 mb-5">
+            <span class="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20">💻 Hackathon Operations</span>
+            <span class="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">1200+ Attendees</span>
+        </div>
+
+        <h1 class="reveal reveal-delay-2 text-4xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-[1.1] max-w-3xl">
+            Hackathon <span class="bg-gradient-to-r from-purple-400 via-indigo-400 to-blue-400 text-transparent bg-clip-text">Organizer Support</span>
+        </h1>
+
+        <p class="reveal reveal-delay-3 mt-3 text-xl text-slate-400 font-medium">"Hack to Crack" · ViMEET Ecosystem</p>
+
+        <p class="reveal reveal-delay-3 mt-5 text-base sm:text-lg text-slate-400 max-w-2xl leading-relaxed">
+            Assisted in the coordination and execution of "Hack to Crack" — a national-level hackathon hosted by ViMEET that brought together 1200+ participants, industry mentors, and judges for an intensive innovation sprint.
+        </p>
+
+        <div class="reveal reveal-delay-4 hero-accent-line mt-8"></div>
+
+        <!-- Quick Stats -->
+        <div class="reveal reveal-delay-4 mt-10 flex flex-wrap gap-8">
+            <div>
+                <span class="stat-number text-3xl font-extrabold">1200+</span>
+                <p class="text-xs text-slate-500 mt-0.5 font-medium">Attendees</p>
+            </div>
+            <div>
+                <span class="stat-number text-3xl font-extrabold">National</span>
+                <p class="text-xs text-slate-500 mt-0.5 font-medium">Level Event</p>
+            </div>
+            <div>
+                <span class="stat-number text-3xl font-extrabold">24h+</span>
+                <p class="text-xs text-slate-500 mt-0.5 font-medium">Coding Sprint</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-6xl mx-auto"></div>
+
+    <!-- ═══════════ MY ROLE ═══════════ -->
+    <section class="py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-10">
+            <p class="text-purple-500 font-semibold text-sm uppercase tracking-wider">Responsibilities</p>
+            <h2 class="text-3xl font-bold text-white mt-1">My Role in the Team</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl">
+            <div class="reveal reveal-delay-1 glass-card rounded-2xl p-7 info-card hover:border-purple-500/20">
+                <div class="p-3 bg-purple-500/10 text-purple-400 rounded-xl w-fit mb-5">
+                    <i data-lucide="clipboard-list" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-3">Event Logistics & Coordination</h3>
+                <p class="text-slate-400 leading-relaxed text-sm">
+                    I assisted the core organizing committee with end-to-end logistics — from venue setup and registration desk management to coordinating between different teams (technical, hospitality, sponsorship). My role ensured that the moving parts of this large-scale event worked together smoothly on the day.
+                </p>
+            </div>
+
+            <div class="reveal reveal-delay-2 glass-card rounded-2xl p-7 info-card hover:border-indigo-500/20">
+                <div class="p-3 bg-indigo-500/10 text-indigo-400 rounded-xl w-fit mb-5">
+                    <i data-lucide="users" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-3">Participant Support & Guidance</h3>
+                <p class="text-slate-400 leading-relaxed text-sm">
+                    During the hackathon itself, I was a point of contact for participants — answering questions, resolving issues, and helping teams navigate the event structure. This meant being available throughout the 24-hour sprint, ensuring that teams could focus on building rather than worrying about logistics.
+                </p>
+            </div>
+
+            <div class="reveal reveal-delay-3 glass-card rounded-2xl p-7 info-card hover:border-blue-500/20">
+                <div class="p-3 bg-blue-500/10 text-blue-400 rounded-xl w-fit mb-5">
+                    <i data-lucide="monitor" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-3">Technical Setup Assistance</h3>
+                <p class="text-slate-400 leading-relaxed text-sm">
+                    I helped set up the technical infrastructure for the event — from ensuring stable Wi-Fi and power supply for all teams to assisting with the judging platform and demo setup. Being technically oriented meant I could troubleshoot issues quickly and communicate effectively with both participants and the IT support team.
+                </p>
+            </div>
+
+            <div class="reveal reveal-delay-4 glass-card rounded-2xl p-7 info-card hover:border-emerald-500/20">
+                <div class="p-3 bg-emerald-500/10 text-emerald-400 rounded-xl w-fit mb-5">
+                    <i data-lucide="share-2" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-3">Communication & Updates</h3>
+                <p class="text-slate-400 leading-relaxed text-sm">
+                    I managed real-time communication during the event — broadcasting schedule updates, meal timings, mentor availability slots, and submission deadlines. Clear, timely communication was critical to keeping 1200+ people aligned, and I ensured that no important update was missed.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-6xl mx-auto"></div>
+
+    <!-- ═══════════ PERSONAL GROWTH ═══════════ -->
+    <section class="py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-10">
+            <p class="text-purple-500 font-semibold text-sm uppercase tracking-wider">Growth</p>
+            <h2 class="text-3xl font-bold text-white mt-1">How It Helped Me Grow Personally</h2>
+        </div>
+
+        <div class="max-w-3xl space-y-6">
+            <div class="reveal reveal-delay-1 glass-card rounded-xl p-6 flex gap-5 info-card hover:border-purple-500/15">
+                <div class="p-2.5 bg-purple-500/10 text-purple-400 rounded-lg h-fit shrink-0 mt-0.5">
+                    <i data-lucide="flame" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-white mb-2">Thriving in Chaos</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        A hackathon with 1200+ people is controlled chaos. Things go wrong — projectors fail, Wi-Fi drops, teams need emergency supplies. This experience taught me to stay calm under pressure, think on my feet, and solve problems in real time without panicking. This composure is something I now carry into every high-pressure deadline.
+                    </p>
+                </div>
+            </div>
+
+            <div class="reveal reveal-delay-2 glass-card rounded-xl p-6 flex gap-5 info-card hover:border-indigo-500/15">
+                <div class="p-2.5 bg-indigo-500/10 text-indigo-400 rounded-lg h-fit shrink-0 mt-0.5">
+                    <i data-lucide="handshake" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-white mb-2">Cross-Functional Teamwork</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Working with teams from completely different domains — hospitality, sponsorship, marketing, technical — taught me how to collaborate with people who think differently. I learned to speak the language of non-technical teammates, find common ground, and contribute to a shared mission even when our individual roles were very different.
+                    </p>
+                </div>
+            </div>
+
+            <div class="reveal reveal-delay-3 glass-card rounded-xl p-6 flex gap-5 info-card hover:border-blue-500/15">
+                <div class="p-2.5 bg-blue-500/10 text-blue-400 rounded-lg h-fit shrink-0 mt-0.5">
+                    <i data-lucide="compass" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-white mb-2">Understanding Event-Scale Engineering</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Seeing a national-level event come together from the ground up gave me a deep appreciation for systems thinking at scale. Managing 1200+ people is, in many ways, like managing a distributed system — you need reliable communication, fault tolerance, and graceful degradation when components fail. This analogy has shaped how I think about building scalable software.
+                    </p>
+                </div>
+            </div>
+
+            <div class="reveal reveal-delay-4 glass-card rounded-xl p-6 flex gap-5 info-card hover:border-emerald-500/15">
+                <div class="p-2.5 bg-emerald-500/10 text-emerald-400 rounded-lg h-fit shrink-0 mt-0.5">
+                    <i data-lucide="heart" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-white mb-2">Empathy & Service Mindset</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Being an organizer support meant being in service of the participants. Their experience was the product, and my job was to make it seamless. This service mindset taught me that the best teams are the ones where everyone is willing to do whatever is needed — not just what is in their job description.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-6xl mx-auto"></div>
+
+    <!-- ═══════════ MY EXPERIENCE ═══════════ -->
+    <section class="py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-10">
+            <p class="text-purple-500 font-semibold text-sm uppercase tracking-wider">Reflections</p>
+            <h2 class="text-3xl font-bold text-white mt-1">My Experience in the Team</h2>
+        </div>
+
+        <div class="reveal reveal-delay-1 glass-card rounded-2xl p-8 max-w-3xl">
+            <div class="space-y-5 text-slate-400 text-base leading-relaxed">
+                <p>
+                    "Hack to Crack" was, without exaggeration, one of the most intense and rewarding experiences of my college life. Helping coordinate a <strong class="text-white">national-level hackathon with 1200+ attendees</strong> is a scale of operation that I had never been exposed to before — and it changed my perspective on what is possible when a dedicated team comes together.
+                </p>
+                <p>
+                    The energy on the ground was electric. Watching hundreds of teams brainstorm, build, and present their ideas over a 24-hour sprint was <strong class="text-purple-400">deeply inspiring</strong>. As someone who participates in hackathons as a builder, being on the other side — making the event happen — gave me a profound appreciation for the invisible work that enables innovation.
+                </p>
+                <p>
+                    What struck me most was the <strong class="text-white">teamwork behind the scenes</strong>. The organizing committee was a tight-knit group of students who had been planning for months. Stepping in to support that effort taught me how large projects are broken down into manageable pieces, delegated effectively, and executed with precision — the same principles that drive great software engineering.
+                </p>
+                <p>
+                    There were challenging moments — a registration bottleneck on day one, last-minute judge schedule changes, power fluctuations in one of the halls. But watching the team <strong class="text-purple-400">troubleshoot and adapt in real time</strong>, without letting participants notice, was a masterclass in operational excellence.
+                </p>
+                <p>
+                    I walked away from "Hack to Crack" with a stronger belief that <strong class="text-white">the best engineers are also great operators</strong>. Building great software is important, but understanding how to coordinate people, manage complexity, and deliver under pressure is what separates good engineers from exceptional ones.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ CTA ═══════════ -->
+    <section class="py-20 bg-gradient-to-b from-transparent via-slate-950/60 to-slate-950/80 border-t border-slate-800/40 relative overflow-hidden">
+        <div class="orb orb-2" style="bottom:-120px;left:50%;transform:translateX(-50%);opacity:.5;"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <div class="reveal flex flex-wrap justify-center items-center gap-4">
+                <a href="index.html#experience" class="flex items-center gap-2.5 px-6 py-3 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-purple-500/30 hover:bg-slate-800/80 text-white font-semibold transition-all hover:-translate-y-0.5">
+                    <i data-lucide="arrow-left" class="w-4 h-4 text-purple-400"></i> Back to All Volunteering
+                </a>
+                <a href="index.html#contact" class="flex items-center gap-2.5 px-6 py-3 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-semibold transition-all shadow-lg shadow-purple-600/20 hover:shadow-purple-500/30 hover:-translate-y-0.5">
+                    <i data-lucide="mail" class="w-4 h-4"></i> Contact Me
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-8 border-t border-slate-900/60 text-center">
+        <p class="text-xs text-slate-600">&copy; 2026 Aryan Mane. Crafted with precision. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        const revealEls = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach(el => revealObserver.observe(el));
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            header.style.boxShadow = window.scrollY > 20 ? '0 4px 30px rgba(0,0,0,.3)' : 'none';
+        }, { passive: true });
+    </script>
+</body>
+</html>

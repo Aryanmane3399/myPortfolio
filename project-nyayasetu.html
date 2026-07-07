@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NyayaSetu AI — Project Deep Dive | Aryan Mane</title>
+    <meta name="description" content="An in-depth look at NyayaSetu AI — an AI-powered legal and government services platform built by Aryan Mane. Winner of VISSION 2026.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* ── Scrollbar ── */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0b0f19; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 99px; }
+        ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+        /* ── Glass Card ── */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.35);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        /* ── Scroll Reveal ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: opacity 0.7s cubic-bezier(.22,1,.36,1), transform 0.7s cubic-bezier(.22,1,.36,1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: .08s; }
+        .reveal-delay-2 { transition-delay: .16s; }
+        .reveal-delay-3 { transition-delay: .24s; }
+        .reveal-delay-4 { transition-delay: .32s; }
+        .reveal-delay-5 { transition-delay: .40s; }
+
+        /* ── Floating Orbs ── */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: -1;
+        }
+        .orb-1 { width:420px; height:420px; background:rgba(59,130,246,.18); top:-60px; right:-120px; animation: orbFloat1 18s ease-in-out infinite; }
+        .orb-2 { width:350px; height:350px; background:rgba(99,102,241,.15); bottom:-80px; left:-100px; animation: orbFloat2 22s ease-in-out infinite; }
+        .orb-3 { width:280px; height:280px; background:rgba(168,85,247,.12); top:40%; left:50%; animation: orbFloat3 15s ease-in-out infinite; }
+        @keyframes orbFloat1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-40px,50px)} }
+        @keyframes orbFloat2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(50px,-40px)} }
+        @keyframes orbFloat3 { 0%,100%{transform:translate(0,0)} 33%{transform:translate(-60px,30px)} 66%{transform:translate(30px,-50px)} }
+
+        /* ── Skill Pill hover ── */
+        .skill-pill {
+            transition: background .2s ease, transform .2s ease;
+        }
+        .skill-pill:hover {
+            background: rgba(59,130,246,.18);
+            transform: translateY(-1px);
+        }
+
+        /* ── Stat gradient text ── */
+        .stat-number {
+            background: linear-gradient(135deg, #60a5fa, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ── Section divider gradient ── */
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(59,130,246,.3), rgba(99,102,241,.3), transparent);
+        }
+
+        /* ── Achievement card glow ── */
+        .achievement-card {
+            transition: transform .35s cubic-bezier(.22,1,.36,1), border-color .35s ease, box-shadow .35s ease;
+        }
+        .achievement-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px -8px rgba(59,130,246,.12);
+        }
+
+        /* ── Learning timeline ── */
+        .learning-dot {
+            position: relative;
+        }
+        .learning-dot::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 10px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #3b82f6;
+            box-shadow: 0 0 12px rgba(59,130,246,.4);
+        }
+
+        /* ── Hero gradient line ── */
+        .hero-accent-line {
+            width: 60px;
+            height: 4px;
+            border-radius: 99px;
+            background: linear-gradient(90deg, #3b82f6, #6366f1, #a855f7);
+        }
+    </style>
+</head>
+<body class="bg-[#0b0f19] text-slate-200 antialiased overflow-x-hidden">
+
+    <!-- ═══════════ HEADER ═══════════ -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-[#0b0f19]/70 backdrop-blur-xl border-b border-slate-800/50 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="index.html" class="text-xl font-bold tracking-tight text-white flex items-center gap-1.5 group">
+                <span class="bg-gradient-to-r from-blue-400 to-indigo-400 text-transparent bg-clip-text group-hover:from-blue-300 group-hover:to-indigo-300 transition-all">Aryan</span>Mane<span class="text-blue-500">.</span>
+            </a>
+
+            <div class="flex items-center gap-4">
+                <a href="index.html#projects" class="text-sm font-medium text-slate-400 hover:text-white transition-colors flex items-center gap-1.5">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Portfolio
+                </a>
+                <a href="https://nyayasetu67.netlify.app/" target="_blank" rel="noopener" class="hidden sm:flex px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-sm font-semibold rounded-lg transition-all shadow-lg shadow-blue-600/20 hover:shadow-blue-500/30 hover:-translate-y-0.5 items-center gap-2">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Live Demo
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ═══════════ HERO ═══════════ -->
+    <section class="relative pt-28 pb-16 md:pt-36 md:pb-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+
+        <div class="reveal">
+            <a href="index.html#projects" class="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-blue-400 transition-colors mb-8 group">
+                <i data-lucide="chevron-left" class="w-4 h-4 group-hover:-translate-x-0.5 transition-transform"></i>
+                All Projects
+            </a>
+        </div>
+
+        <div class="reveal reveal-delay-1 flex flex-wrap items-center gap-3 mb-5">
+            <span class="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">🏆 VISSION 2026 Winner</span>
+            <span class="text-[11px] font-semibold px-3 py-1.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20">Legal & Government Services</span>
+        </div>
+
+        <div class="reveal reveal-delay-2 flex flex-col sm:flex-row sm:items-center gap-4 mt-2 mb-4">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border border-slate-700/50 bg-slate-900/60 p-1 shrink-0 flex items-center justify-center shadow-xl shadow-blue-500/10">
+                <img src="projectlogo/first.jpeg" alt="NyayaSetu AI Logo" class="w-full h-full object-contain rounded-xl">
+            </div>
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white tracking-tight leading-[1.1]">
+                NyayaSetu <span class="bg-gradient-to-r from-blue-400 via-indigo-400 to-purple-400 text-transparent bg-clip-text">AI</span>
+            </h1>
+        </div>
+
+        <p class="reveal reveal-delay-3 mt-5 text-lg sm:text-xl text-slate-400 max-w-2xl leading-relaxed">
+            An AI-powered platform bridging the gap between citizens and legal services — automating document processing, matching government schemes, and providing multilingual voice assistance.
+        </p>
+
+        <div class="reveal reveal-delay-4 hero-accent-line mt-8"></div>
+
+        <div class="reveal reveal-delay-5 mt-8 flex flex-wrap gap-4">
+            <a href="https://nyayasetu67.netlify.app/" target="_blank" rel="noopener" class="px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold rounded-xl transition-all shadow-lg shadow-blue-600/20 hover:shadow-blue-500/30 hover:-translate-y-0.5 flex items-center gap-2">
+                <i data-lucide="external-link" class="w-4 h-4"></i> View Live Demo
+            </a>
+            <a href="index.html#projects" class="px-6 py-3 bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 font-semibold rounded-xl transition-all border border-slate-700/60 hover:border-slate-600 hover:-translate-y-0.5 flex items-center gap-2">
+                <i data-lucide="folder-open" class="w-4 h-4 text-blue-400"></i> All Projects
+            </a>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-6xl mx-auto"></div>
+
+    <!-- ═══════════ PROJECT OVERVIEW ═══════════ -->
+    <section class="py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="orb orb-3"></div>
+
+        <div class="reveal mb-10">
+            <p class="text-blue-500 font-semibold text-sm uppercase tracking-wider">Overview</p>
+            <h2 class="text-3xl font-bold text-white mt-1">What is NyayaSetu AI?</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+            <div class="reveal reveal-delay-1 lg:col-span-3 space-y-5">
+                <p class="text-slate-300 leading-relaxed text-base">
+                    <strong class="text-white">NyayaSetu AI</strong> is a comprehensive, AI-driven legal and government services platform designed to simplify the way Indian citizens access justice and government welfare schemes. The name "NyayaSetu" translates to <em>"Bridge of Justice"</em> — and that is exactly what this platform does.
+                </p>
+                <p class="text-slate-400 leading-relaxed text-base">
+                    At its core, the platform features an <strong class="text-blue-400">intelligent document processing pipeline</strong> that can automatically extract structured data from legal forms, identity documents, and government paperwork — reducing manual data input by <strong class="text-white">60%</strong>. This is powered by a custom-built OCR and NLP pipeline integrated with LangChain for contextual understanding.
+                </p>
+                <p class="text-slate-400 leading-relaxed text-base">
+                    The <strong class="text-blue-400">AI recommendation engine</strong> uses a Retrieval-Augmented Generation (RAG) pipeline to match citizens with relevant government schemes based on their profile data, achieving a remarkable <strong class="text-white">95% matching accuracy</strong>. Combined with a <strong class="text-blue-400">multilingual voice AI chatbot</strong>, the platform ensures accessibility for users across different languages and literacy levels.
+                </p>
+                <p class="text-slate-400 leading-relaxed text-base">
+                    The system also integrates securely with <strong class="text-blue-400">DigiLocker APIs</strong> for verified document retrieval, maintaining <strong class="text-white">90% data integrity</strong> across all processed records. The frontend is built with React.js, providing a responsive and intuitive user experience across devices.
+                </p>
+            </div>
+
+            <div class="reveal reveal-delay-2 lg:col-span-2 space-y-4">
+                <div class="glass-card rounded-xl p-5">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4 flex items-center gap-2">
+                        <i data-lucide="bar-chart-3" class="w-3.5 h-3.5 text-blue-400"></i> Key Metrics
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="flex justify-between items-baseline mb-1.5">
+                                <span class="text-sm text-slate-300 font-medium">AI Matching Accuracy</span>
+                                <span class="stat-number text-lg font-bold">95%</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full" style="width:95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-baseline mb-1.5">
+                                <span class="text-sm text-slate-300 font-medium">Manual Input Reduction</span>
+                                <span class="stat-number text-lg font-bold">60%</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full" style="width:60%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-baseline mb-1.5">
+                                <span class="text-sm text-slate-300 font-medium">Data Integrity</span>
+                                <span class="stat-number text-lg font-bold">90%</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full" style="width:90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-6xl mx-auto"></div>
+
+    <!-- ═══════════ VISION & THINKING ═══════════ -->
+    <section class="py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-10">
+            <p class="text-blue-500 font-semibold text-sm uppercase tracking-wider">Vision</p>
+            <h2 class="text-3xl font-bold text-white mt-1">The Thinking Behind the Build</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="reveal reveal-delay-1 glass-card rounded-2xl p-7 achievement-card hover:border-blue-500/20">
+                <div class="p-3 bg-blue-500/10 text-blue-400 rounded-xl w-fit mb-5">
+                    <i data-lucide="lightbulb" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-3">The Problem We Saw</h3>
+                <p class="text-slate-400 leading-relaxed text-sm">
+                    Millions of Indian citizens remain unaware of the government schemes they're eligible for. Legal processes are intimidating, paperwork-heavy, and largely inaccessible for those without legal education or digital literacy. The system is there — but the <strong class="text-slate-200">bridge between citizens and justice</strong> was missing.
+                </p>
+            </div>
+
+            <div class="reveal reveal-delay-2 glass-card rounded-2xl p-7 achievement-card hover:border-indigo-500/20">
+                <div class="p-3 bg-indigo-500/10 text-indigo-400 rounded-xl w-fit mb-5">
+                    <i data-lucide="target" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-3">Our Solution Approach</h3>
+                <p class="text-slate-400 leading-relaxed text-sm">
+                    We envisioned a platform that would act as a <strong class="text-slate-200">digital legal assistant</strong> — one that understands documents, speaks multiple languages, and proactively recommends relevant government schemes. Instead of citizens searching through hundreds of schemes manually, AI would bring the right schemes directly to them.
+                </p>
+            </div>
+
+            <div class="reveal reveal-delay-3 glass-card rounded-2xl p-7 achievement-card hover:border-purple-500/20">
+                <div class="p-3 bg-purple-500/10 text-purple-400 rounded-xl w-fit mb-5">
+                    <i data-lucide="brain" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-3">AI-First Philosophy</h3>
+                <p class="text-slate-400 leading-relaxed text-sm">
+                    Every technical decision was made with <strong class="text-slate-200">"AI as the backbone"</strong> in mind. We chose RAG over simple keyword matching for scheme recommendations because citizens describe their problems in natural language, not in policy jargon. LangChain gave us the flexibility to chain multiple AI operations — from document parsing to contextual Q&A — into a single coherent pipeline.
+                </p>
+            </div>
+
+            <div class="reveal reveal-delay-4 glass-card rounded-2xl p-7 achievement-card hover:border-emerald-500/20">
+                <div class="p-3 bg-emerald-500/10 text-emerald-400 rounded-xl w-fit mb-5">
+                    <i data-lucide="heart" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-lg font-bold text-white mb-3">Designing for Accessibility</h3>
+                <p class="text-slate-400 leading-relaxed text-sm">
+                    We recognized that our target users might not be tech-savvy or comfortable typing in English. That's why we built <strong class="text-slate-200">multilingual voice interaction</strong> as a first-class feature, not an afterthought. The goal was to make AI-powered legal help accessible to a farmer in rural Maharashtra as much as to a tech worker in Mumbai.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-6xl mx-auto"></div>
+
+    <!-- ═══════════ KEY LEARNINGS ═══════════ -->
+    <section class="py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-10">
+            <p class="text-blue-500 font-semibold text-sm uppercase tracking-wider">Growth</p>
+            <h2 class="text-3xl font-bold text-white mt-1">What I Learned Building This</h2>
+        </div>
+
+        <div class="max-w-3xl space-y-6">
+            <div class="reveal reveal-delay-1 glass-card rounded-xl p-6 flex gap-5 achievement-card hover:border-blue-500/15">
+                <div class="p-2.5 bg-blue-500/10 text-blue-400 rounded-lg h-fit shrink-0 mt-0.5">
+                    <i data-lucide="workflow" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-white mb-2">RAG Pipeline Architecture</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Building the Retrieval-Augmented Generation pipeline from scratch taught me how to design vector stores with ChromaDB, chunk documents intelligently for embedding, and orchestrate retrieval and generation chains with LangChain. I learned that the quality of retrieval is far more important than the sophistication of the LLM itself.
+                    </p>
+                </div>
+            </div>
+
+            <div class="reveal reveal-delay-2 glass-card rounded-xl p-6 flex gap-5 achievement-card hover:border-indigo-500/15">
+                <div class="p-2.5 bg-indigo-500/10 text-indigo-400 rounded-lg h-fit shrink-0 mt-0.5">
+                    <i data-lucide="file-search" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-white mb-2">Document Processing & OCR Integration</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Integrating OCR with NLP for structured data extraction from messy legal documents was a deep dive into real-world AI challenges. I learned how to preprocess images, handle noisy text, and build validation layers that ensure data quality, even when the input quality is poor.
+                    </p>
+                </div>
+            </div>
+
+            <div class="reveal reveal-delay-3 glass-card rounded-xl p-6 flex gap-5 achievement-card hover:border-purple-500/15">
+                <div class="p-2.5 bg-purple-500/10 text-purple-400 rounded-lg h-fit shrink-0 mt-0.5">
+                    <i data-lucide="shield-check" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-white mb-2">Secure API Integration (DigiLocker)</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Working with DigiLocker's API taught me the intricacies of government API ecosystems — OAuth flows, rate limiting, data sanitization, and how to maintain data integrity when bridging user-facing applications with sensitive government data stores.
+                    </p>
+                </div>
+            </div>
+
+            <div class="reveal reveal-delay-4 glass-card rounded-xl p-6 flex gap-5 achievement-card hover:border-emerald-500/15">
+                <div class="p-2.5 bg-emerald-500/10 text-emerald-400 rounded-lg h-fit shrink-0 mt-0.5">
+                    <i data-lucide="users" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-white mb-2">Team Leadership Under Pressure</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Leading this project during the VISSION competition meant making critical architectural decisions under tight deadlines. I learned how to decompose complex systems into parallelizable work streams, communicate technical trade-offs clearly to my team, and prioritize features that deliver maximum impact in minimal time.
+                    </p>
+                </div>
+            </div>
+
+            <div class="reveal reveal-delay-5 glass-card rounded-xl p-6 flex gap-5 achievement-card hover:border-pink-500/15">
+                <div class="p-2.5 bg-pink-500/10 text-pink-400 rounded-lg h-fit shrink-0 mt-0.5">
+                    <i data-lucide="globe" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="text-base font-bold text-white mb-2">Multilingual Voice AI Design</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Building the voice chatbot in multiple Indian languages was a crash course in speech-to-text accuracy, understanding language model limitations for low-resource languages, and designing conversational flows that feel natural across diverse linguistic contexts.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-6xl mx-auto"></div>
+
+    <!-- ═══════════ ACHIEVEMENTS ═══════════ -->
+    <section class="py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-10">
+            <p class="text-blue-500 font-semibold text-sm uppercase tracking-wider">Honors</p>
+            <h2 class="text-3xl font-bold text-white mt-1">Achievements & Impact</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+            <div class="reveal reveal-delay-1 glass-card rounded-2xl p-6 text-center achievement-card hover:border-amber-500/20">
+                <div class="p-4 bg-amber-500/10 text-amber-400 rounded-2xl w-fit mx-auto mb-4">
+                    <i data-lucide="trophy" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-1">1st Place</h3>
+                <p class="text-sm text-slate-400">VISSION 2026 Tech Exhibition</p>
+                <p class="text-xs text-slate-500 mt-2">Awarded for engineering the AI document processing pipeline and the complete NyayaSetu platform.</p>
+            </div>
+
+            <div class="reveal reveal-delay-2 glass-card rounded-2xl p-6 text-center achievement-card hover:border-blue-500/20">
+                <div class="p-4 bg-blue-500/10 text-blue-400 rounded-2xl w-fit mx-auto mb-4">
+                    <i data-lucide="cpu" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-1">95% Accuracy</h3>
+                <p class="text-sm text-slate-400">AI Scheme Matching Engine</p>
+                <p class="text-xs text-slate-500 mt-2">The RAG-based recommendation engine achieved 95% matching accuracy in connecting citizens with relevant government schemes.</p>
+            </div>
+
+            <div class="reveal reveal-delay-3 glass-card rounded-2xl p-6 text-center achievement-card hover:border-emerald-500/20">
+                <div class="p-4 bg-emerald-500/10 text-emerald-400 rounded-2xl w-fit mx-auto mb-4">
+                    <i data-lucide="zap" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-1">60% Reduction</h3>
+                <p class="text-sm text-slate-400">Manual Data Entry</p>
+                <p class="text-xs text-slate-500 mt-2">Automated document pipeline eliminated 60% of manual form filling through intelligent OCR and NLP-based data extraction.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider max-w-6xl mx-auto"></div>
+
+    <!-- ═══════════ TECH STACK ═══════════ -->
+    <section class="py-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="reveal mb-10">
+            <p class="text-blue-500 font-semibold text-sm uppercase tracking-wider">Stack</p>
+            <h2 class="text-3xl font-bold text-white mt-1">Technologies Used</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="reveal reveal-delay-1 glass-card rounded-xl p-5 border-l-4 border-l-blue-500">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-2">
+                    <i data-lucide="layout" class="w-3.5 h-3.5 text-blue-400"></i> Frontend
+                </h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-slate-800/80 px-3 py-1.5 rounded-lg text-sm font-medium text-white skill-pill">React.js</span>
+                    <span class="bg-slate-800/80 px-3 py-1.5 rounded-lg text-sm font-medium text-white skill-pill">JavaScript</span>
+                    <span class="bg-slate-800/80 px-3 py-1.5 rounded-lg text-sm font-medium text-white skill-pill">Tailwind CSS</span>
+                    <span class="bg-slate-800/80 px-3 py-1.5 rounded-lg text-sm font-medium text-white skill-pill">Responsive UI</span>
+                </div>
+            </div>
+
+            <div class="reveal reveal-delay-2 glass-card rounded-xl p-5 border-l-4 border-l-indigo-500">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-2">
+                    <i data-lucide="database" class="w-3.5 h-3.5 text-indigo-400"></i> Backend
+                </h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-slate-800/80 px-3 py-1.5 rounded-lg text-sm font-medium text-white skill-pill">Node.js</span>
+                    <span class="bg-slate-800/80 px-3 py-1.5 rounded-lg text-sm font-medium text-white skill-pill">Express</span>
+                    <span class="bg-slate-800/80 px-3 py-1.5 rounded-lg text-sm font-medium text-white skill-pill">REST APIs</span>
+                </div>
+            </div>
+
+            <div class="reveal reveal-delay-3 glass-card rounded-xl p-5 border-l-4 border-l-purple-500">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-2">
+                    <i data-lucide="brain" class="w-3.5 h-3.5 text-purple-400"></i> AI & ML
+                </h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-slate-800/80 px-3 py-1.5 rounded-lg text-sm font-medium text-white skill-pill">Python</span>
+                    <span class="bg-slate-800/80 px-3 py-1.5 rounded-lg text-sm font-medium text-white skill-pill">LangChain</span>
+                    <span class="bg-slate-800/80 px-3 py-1.5 rounded-lg text-sm font-medium text-white skill-pill">ChromaDB</span>
+                    <span class="bg-slate-800/80 px-3 py-1.5 rounded-lg text-sm font-medium text-white skill-pill">RAG</span>
+                </div>
+            </div>
+
+            <div class="reveal reveal-delay-4 glass-card rounded-xl p-5 border-l-4 border-l-emerald-500">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-2">
+                    <i data-lucide="shield" class="w-3.5 h-3.5 text-emerald-400"></i> Integrations
+                </h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="bg-slate-800/80 px-3 py-1.5 rounded-lg text-sm font-medium text-white skill-pill">DigiLocker API</span>
+                    <span class="bg-slate-800/80 px-3 py-1.5 rounded-lg text-sm font-medium text-white skill-pill">Voice AI</span>
+                    <span class="bg-slate-800/80 px-3 py-1.5 rounded-lg text-sm font-medium text-white skill-pill">OCR/NLP</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ CTA ═══════════ -->
+    <section class="py-20 bg-gradient-to-b from-transparent via-slate-950/60 to-slate-950/80 border-t border-slate-800/40 relative overflow-hidden">
+        <div class="orb orb-2" style="bottom:-120px;left:50%;transform:translateX(-50%);opacity:.5;"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <p class="reveal text-blue-500 font-semibold text-sm uppercase tracking-wider">Explore More</p>
+            <h2 class="reveal reveal-delay-1 text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">Interested in this project?</h2>
+            <p class="reveal reveal-delay-2 text-slate-400 max-w-xl mx-auto mb-10 text-sm sm:text-base leading-relaxed">
+                Check out the live demo or head back to explore more of my engineering projects.
+            </p>
+
+            <div class="reveal reveal-delay-3 flex flex-wrap justify-center items-center gap-4">
+                <a href="https://nyayasetu67.netlify.app/" target="_blank" rel="noopener" class="flex items-center gap-2.5 px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-semibold transition-all shadow-lg shadow-blue-600/20 hover:shadow-blue-500/30 hover:-translate-y-0.5">
+                    <i data-lucide="external-link" class="w-4 h-4"></i> Live Demo
+                </a>
+                <a href="index.html#projects" class="flex items-center gap-2.5 px-6 py-3 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-blue-500/30 hover:bg-slate-800/80 text-white font-semibold transition-all hover:-translate-y-0.5">
+                    <i data-lucide="arrow-left" class="w-4 h-4 text-blue-400"></i> Back to Portfolio
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════ FOOTER ═══════════ -->
+    <footer class="py-8 border-t border-slate-900/60 text-center">
+        <p class="text-xs text-slate-600">&copy; 2026 Aryan Mane. Crafted with precision. All Rights Reserved.</p>
+    </footer>
+
+    <!-- ═══════════ SCRIPTS ═══════════ -->
+    <script>
+        // ── Init Lucide ──
+        lucide.createIcons();
+
+        // ── Scroll Reveal ──
+        const revealEls = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach(el => revealObserver.observe(el));
+
+        // ── Header shadow on scroll ──
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 20) {
+                header.style.boxShadow = '0 4px 30px rgba(0,0,0,.3)';
+            } else {
+                header.style.boxShadow = 'none';
+            }
+        }, { passive: true });
+    </script>
+</body>
+</html>
